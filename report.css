@@ -1,0 +1,35 @@
+/* Typography override for the archived standalone reports (knitted R Markdown),
+   so they match the rest of the site. Code keeps its monospace face. */
+
+/* Typeface: real Helvetica where the device has it (Apple), otherwise
+   TeX Gyre Heros, a free Helvetica clone served from fonts/. Never Arial. */
+@font-face {
+  font-family: "Helvetica Web";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Helvetica"), url("fonts/texgyreheros-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Helvetica Web";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Helvetica Bold"), local("Helvetica-Bold"), url("fonts/texgyreheros-bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Helvetica Web";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Helvetica Oblique"), local("Helvetica-Oblique"), url("fonts/texgyreheros-italic.woff2") format("woff2");
+}
+body, p, li, td, th, h1, h2, h3, h4, h5, h6, .title, .author, .date,
+.btn, .nav, .navbar, .dropdown-menu, .tocify, blockquote, label, input, button {
+  font-family: "Helvetica Web", Helvetica, Arial, sans-serif !important;
+}
+body { color: #0a0a0a; background: #fff; line-height: 1.45; }
+h1, h2, h3, h4, h5, h6, .title { font-weight: 700; letter-spacing: -0.02em; color: #0a0a0a; }
+h1.title { font-size: clamp(2.2rem, 6vw, 4.5rem); line-height: 0.95; letter-spacing: -0.04em; }
+a { color: #0a0a0a; text-decoration: underline; text-underline-offset: 0.18em; }
+a:hover { color: #e2001a; }

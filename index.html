@@ -1,383 +1,175 @@
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-
-<meta charset="utf-8" />
-<meta name="generator" content="pandoc" />
-<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
-
-
-
-
-<title>index.html</title>
-
-<script src="site_libs/header-attrs-2.11/header-attrs.js"></script>
-<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<link href="site_libs/bootstrap-3.3.5/css/paper.min.css" rel="stylesheet" />
-<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
-<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
-<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
-<style>h1 {font-size: 34px;}
-       h1.title {font-size: 38px;}
-       h2 {font-size: 30px;}
-       h3 {font-size: 24px;}
-       h4 {font-size: 18px;}
-       h5 {font-size: 16px;}
-       h6 {font-size: 12px;}
-       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
-       pre:not([class]) { background-color: white }</style>
-<script src="site_libs/navigation-1.1/tabsets.js"></script>
-<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
-<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
-<link href="site_libs/font-awesome-5.1.0/css/all.css" rel="stylesheet" />
-<link href="site_libs/font-awesome-5.1.0/css/v4-shims.css" rel="stylesheet" />
-
-<style type="text/css">
-  code{white-space: pre-wrap;}
-  span.smallcaps{font-variant: small-caps;}
-  span.underline{text-decoration: underline;}
-  div.column{display: inline-block; vertical-align: top; width: 50%;}
-  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-  ul.task-list{list-style: none;}
-    </style>
-
-<style type="text/css">code{white-space: pre;}</style>
-<script type="text/javascript">
-if (window.hljs) {
-  hljs.configure({languages: []});
-  hljs.initHighlightingOnLoad();
-  if (document.readyState && document.readyState === "complete") {
-    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
-  }
-}
-</script>
-
-
-
-
-
-<link rel="stylesheet" href="styles.css" type="text/css" />
-
-
-
-<style type = "text/css">
-.main-container {
-  max-width: 940px;
-  margin-left: auto;
-  margin-right: auto;
-}
-img {
-  max-width:100%;
-}
-.tabbed-pane {
-  padding-top: 12px;
-}
-.html-widget {
-  margin-bottom: 20px;
-}
-button.code-folding-btn:focus {
-  outline: none;
-}
-summary {
-  display: list-item;
-}
-pre code {
-  padding: 0;
-}
-</style>
-
-
-<style type="text/css">
-.dropdown-submenu {
-  position: relative;
-}
-.dropdown-submenu>.dropdown-menu {
-  top: 0;
-  left: 100%;
-  margin-top: -6px;
-  margin-left: -1px;
-  border-radius: 0 6px 6px 6px;
-}
-.dropdown-submenu:hover>.dropdown-menu {
-  display: block;
-}
-.dropdown-submenu>a:after {
-  display: block;
-  content: " ";
-  float: right;
-  width: 0;
-  height: 0;
-  border-color: transparent;
-  border-style: solid;
-  border-width: 5px 0 5px 5px;
-  border-left-color: #cccccc;
-  margin-top: 5px;
-  margin-right: -10px;
-}
-.dropdown-submenu:hover>a:after {
-  border-left-color: #adb5bd;
-}
-.dropdown-submenu.pull-left {
-  float: none;
-}
-.dropdown-submenu.pull-left>.dropdown-menu {
-  left: -100%;
-  margin-left: 10px;
-  border-radius: 6px 0 6px 6px;
-}
-</style>
-
-<script type="text/javascript">
-// manage active state of menu based on current page
-$(document).ready(function () {
-  // active menu anchor
-  href = window.location.pathname
-  href = href.substr(href.lastIndexOf('/') + 1)
-  if (href === "")
-    href = "index.html";
-  var menuAnchor = $('a[href="' + href + '"]');
-
-  // mark it active
-  menuAnchor.tab('show');
-
-  // if it's got a parent navbar menu mark it active as well
-  menuAnchor.closest('li.dropdown').addClass('active');
-
-  // Navbar adjustments
-  var navHeight = $(".navbar").first().height() + 15;
-  var style = document.createElement('style');
-  var pt = "padding-top: " + navHeight + "px; ";
-  var mt = "margin-top: -" + navHeight + "px; ";
-  var css = "";
-  // offset scroll position for anchor links (for fixed navbar)
-  for (var i = 1; i <= 6; i++) {
-    css += ".section h" + i + "{ " + pt + mt + "}\n";
-  }
-  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
-  document.head.appendChild(style);
-});
-</script>
-
-<!-- tabsets -->
-
-<style type="text/css">
-.tabset-dropdown > .nav-tabs {
-  display: inline-table;
-  max-height: 500px;
-  min-height: 44px;
-  overflow-y: auto;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-}
-
-.tabset-dropdown > .nav-tabs > li.active:before {
-  content: "";
-  font-family: 'Glyphicons Halflings';
-  display: inline-block;
-  padding: 10px;
-  border-right: 1px solid #ddd;
-}
-
-.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
-  content: "&#xe258;";
-  border: none;
-}
-
-.tabset-dropdown > .nav-tabs.nav-tabs-open:before {
-  content: "";
-  font-family: 'Glyphicons Halflings';
-  display: inline-block;
-  padding: 10px;
-  border-right: 1px solid #ddd;
-}
-
-.tabset-dropdown > .nav-tabs > li.active {
-  display: block;
-}
-
-.tabset-dropdown > .nav-tabs > li > a,
-.tabset-dropdown > .nav-tabs > li > a:focus,
-.tabset-dropdown > .nav-tabs > li > a:hover {
-  border: none;
-  display: inline-block;
-  border-radius: 4px;
-  background-color: transparent;
-}
-
-.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
-  display: block;
-  float: none;
-}
-
-.tabset-dropdown > .nav-tabs > li {
-  display: none;
-}
-</style>
-
-<!-- code folding -->
-
-
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Bénédict</title>
+<meta name="description" content="Gabriel Bénédict — Research Scientist
+at Visium, Zurich. Theoretical and applied AI research.">
+<link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
+<header class="site-header">
+  <div class="grid">
+    <a class="brand" href="index.html">Gabriel Bénédict</a>
+    <nav class="site-nav" aria-label="Links">
+      <a href="mailto:gbndict@gmail.com">Email</a>
+      <a href="https://github.com/gabriben">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=28Ouga0AAAAJ">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/gabriben/">LinkedIn</a>
+    </nav>
+  </div>
+</header>
 
-<div class="container-fluid main-container">
-
-
-
-
-<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
-  <div class="container">
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar">
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
-      <a class="navbar-brand" href="index.html">Gabriel Bénédict</a>
-    </div>
-    <div id="navbar" class="navbar-collapse collapse">
-      <ul class="nav navbar-nav">
-        <li>
-  <a href="research.html">Writing</a>
-</li>
-<li>
-  <a href="software.html">Programming</a>
-</li>
-<li>
-  <a href="teaching.html">Teaching</a>
-</li>
-      </ul>
-      <ul class="nav navbar-nav navbar-right">
-        <li>
-  <a href="contact.html">
-    <span class="fa fa-envelope fa-lg"></span>
-     
-  </a>
-</li>
-<li>
-  <a href="https://github.com/gabriben">
-    <span class="fa fa-github fa-lg"></span>
-     
-  </a>
-</li>
-<li>
-  <a href="https://www.linkedin.com/in/gabriben/">
-    <span class="fa fa-linkedin fa-lg"></span>
-     
-  </a>
-</li>
-<li>
-  <a href="https://letterboxd.com/gabriben/">
-    <span class="fa fa-solid fa-film"></span>
-     
-  </a>
-</li>
-<li>
-  <a>
-    <span class="fa fa-brands fa-google"></span>
-     
-  </a>
-</li>
-<li>
-  <a href="https://scholar.google.com/citations?user=28Ouga0AAAAJ"></a>
-</li>
-      </ul>
-    </div><!--/.nav-collapse -->
-  </div><!--/.container -->
-</div><!--/.navbar -->
-
-<div id="header">
-
-
-
-
+<main>
+<div class="grid masthead">
+  <h1 class="display statement"><span>Generative models for protein
+design.</span></h1>
 </div>
 
+<section id="about" class="level2 intro">
+<h2 class="intro">About</h2>
+<figure class="portrait">
+<img src="images/lake-tall.jpg" alt="Gabriel Bénédict standing on a lakeshore, boats and hills behind him" width="1200" height="1500">
+</figure>
+<p class="lead">
+Gabriel Bénédict, Research Scientist at Visium in Zurich.
+</p>
+</section>
+<section id="research" class="level2">
+<h2>Research</h2>
+<p>I do a mix of theoretical and applied AI research. These days that
+means generative models for protein and antibody design built on jump
+processes: continuous-time Markov chains over sequences, where the model
+learns the rates at which residues are substituted, inserted or deleted.
+Discrete flow matching covers the substitutions; edit flows add
+insertions and deletions, so a sequence can change length while it is
+being generated instead of having its length fixed in advance. On top of
+that sits guidance, to steer generation towards the properties a design
+needs. <a href="https://arxiv.org/pdf/2609.18745">When Edit Flows are
+Edit Jumps</a> replicates Edit Flows and EvoFlows from this angle.</p>
+<p>Earlier themes: optimization for neural networks (surrogate metrics
+as losses), normative diversity metrics for news recommendation,
+intent-satisfaction modelling, video-to-music AI (<a
+href="ProsAIc.html">ProsAIc</a>) and on-device LLMs.</p>
+</section>
+<section id="selected-publications" class="level2">
+<h2>Selected publications</h2>
+<ul class="index">
+<li>
+<span class="when">2026</span><span
+class="what"><a class="title" href="https://arxiv.org/pdf/2609.18745">When
+Edit Flows are Edit Jumps: Replicating Edit Flows and EvoFlows</a><span
+class="by">Gabriel Bénédict, Melanie Buechler, Gerard Riera-Solà, Chloé
+de Ancos, Yves Gaetan Nana Teukam, Moritz Freidank</span></span><span
+class="where">AIDaR, NeurIPS</span>
+</li>
+<li>
+<span class="when">2025</span><span
+class="what"><a class="title" href="https://openreview.net/pdf?id=OJsMGsO6yn">SIM:
+Surface-based fMRI Analysis for Inter-Subject Multimodal Decoding from
+Movie-Watching Experiments</a><span class="by">Gabriel Bénédict, Simon
+Dahan, Logan Z. J. Williams, Yourong Guo, Daniel Rueckert, Robert Leech,
+Emma C. Robinson</span></span><span class="where">ICLR</span>
+</li>
+<li>
+<span class="when">2023</span><span
+class="what"><a class="title" href="https://pure.uva.nl/ws/files/162239167/Thesis.pdf">A
+Machine Learning Personalization Flow</a><span class="by">PhD
+thesis</span></span><span class="where">University of Amsterdam</span>
+</li>
+<li>
+<span class="when">2023</span><span
+class="what"><a class="title" href="https://arxiv.org/pdf/2306.08947.pdf">RecFusion:
+A Binomial Diffusion Process for 1D Data for Recommendation</a><span
+class="by">Gabriel Bénédict, Olivier Jeunen, Samuele Papa, Samarth
+Bhargav, Daan Odijk, Maarten de Rijke</span></span><span
+class="where">GenRec, CIKM</span>
+</li>
+<li>
+<span class="when">2022</span><span
+class="what"><a class="title" href="https://openreview.net/pdf?id=gvSHaaD2wQ">sigmoidF1:
+A Smooth F1 Score Surrogate Loss for Multilabel Classification</a><span
+class="by">Gabriel Bénédict, Hendrick Vincent Koops, Daan Odijk, Maarten
+de Rijke</span></span><span class="where">TMLR</span>
+</li>
+<li>
+<span class="when">2022</span><span
+class="what"><a class="title" href="files/intent-satisfaction.pdf">Intent-Satisfaction
+Modeling: From Music to Video Streaming</a><span class="by">Gabriel
+Bénédict, Daan Odijk, Maarten de Rijke</span></span><span
+class="where">TORS</span>
+</li>
+<li>
+<span class="when">2022</span><span
+class="what"><a class="title" href="https://arxiv.org/pdf/2209.13520.pdf">RADio
+– Rank-Aware Divergence Metrics to Measure Normative Diversity in News
+Recommendations</a><span class="by">Gabriel Bénédict, Sanne Vrijenhoek,
+Mateo Gutierrez Granada, Daan Odijk, Maarten de Rijke</span></span><span
+class="where">RecSys<span class="note">Best Paper
+Runner-up</span></span>
+</li>
+<li>
+<span class="when">2021</span><span
+class="what"><a class="title" href="https://trec.nist.gov/pubs/trec30/papers/IRLab-Amsterdam-F.pdf">The
+University of Amsterdam at the TREC 2021 Fair Ranking Track</a><span
+class="by">Ali Vardasbi, Gabriel Bénédict, Shashank Gupta, Maria Heuss,
+Pooya Khandel, Ming Li, Fatemeh Sarvi</span></span><span
+class="where">TREC</span>
+</li>
+</ul>
+<p>Full list on <a
+href="https://scholar.google.com/citations?user=28Ouga0AAAAJ&amp;hl=en">Google
+Scholar</a>.</p>
+</section>
+<section id="before" class="level2">
+<h2>Before</h2>
+<ul class="index">
+<li>
+<span class="when">2023–26</span><span class="what"><span
+class="title">Amazon</span><span class="by">Machine Learning Scientist,
+GenAI. LLMs on the edge for Amazon devices.</span></span><span
+class="where">Madrid</span>
+</li>
+<li>
+<span class="when">2020–23</span><span class="what"><span
+class="title">RTL Nederland</span><span class="by">Artificial
+Intelligence Researcher</span></span><span
+class="where">Amsterdam</span>
+</li>
+<li>
+<span class="when">2020–23</span><span class="what"><span
+class="title">University of Amsterdam</span><span class="by">PhD in AI
+for personalization</span></span><span class="where">Amsterdam</span>
+</li>
+<li>
+<span class="when">2018–19</span><span class="what"><span
+class="title">KU Leuven and Columbia University</span><span
+class="by">Master in Statistics</span></span><span class="where">Leuven,
+New York</span>
+</li>
+<li>
+<span class="when">2012–16</span><span class="what"><span
+class="title">Universität St. Gallen</span><span class="by">Bachelor in
+Economics</span></span><span class="where">St. Gallen</span>
+</li>
+</ul>
+</section>
+</main>
 
-<p><link rel="stylesheet" href="styles.css" type="text/css"></p>
-<p><img src="images/favTerrasse.png" style="width:25%; margin-right: 20px" align="left"></p>
-<p>As a PhD student for
-<a href="https://www.uva.nl/"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/7/78/University_of_Amsterdam_logo.svg/1920px-University_of_Amsterdam_logo.svg.png" style="display: inline-block; margin: 0; height:30px" />
-</a>
-<a href="https://www.rtl.nl/"><img src="https://upload.wikimedia.org/wikipedia/commons/3/34/RTL_Nederland.svg" style="display: inline-block; margin: 0; height:30px" />
-</a>, I am doing a mix of theoretical and applied AI research. The main
-themes are metrics-as-losses for neural networks
-<a href="https://openreview.net/forum?id=gvSHaaD2wQ&noteId=TxrcBHxxSs"><img src="images/doc_neon.png" style="display: inline-block; margin: 0; height:30px" />
-</a>, normative diversity metrics for news recommendation
-<a href="https://dl.acm.org/doi/abs/10.1145/3523227.3546780"><img src="images/doc_neon.png" style="display: inline-block; margin: 0; height:30px" />
-</a>, intent-satisfaction modelling
-<a href="https://openreview.net/forum?id=gvSHaaD2wQ&noteId=TxrcBHxxSs"><img src="images/doc_neon.png" style="display: inline-block; margin: 0; height:30px" />
-</a> and video-to-music AI <a href="./ProsAIc.html">ProsAIc</a>.</p>
-<!-- My CV is available [here](files/Gabriel Benedict.pdf). -->
-<!-- # Writing -->
-<!-- ## Robust Association Measures -->
-<!-- Group [project](./files/Robust.pdf) at KU Leuven testing different robust association measures between two multivariate variables. -->
-<!-- ## Generalized Linear Mixed Models -->
-<!-- Group [project](./files/GLM_Project.pdf) at KU Leuven on Poisson regression models and cubic penalized splines. -->
-<!-- ## Transgovernmental Networks -->
-<!-- Assisting research in a quantitative [study](http://wp.peio.me/wp-content/uploads/2016/12/PEIO10_paper_46.pdf) of democratic legitimacy of transgovernmental networks -->
-<!-- ## Debt Relief Efficiency -->
-<!-- My Bachelor Thesis under the advisement of Dr. Guido Cozzi at the University of St Gallen focuses on the efficiency of IMF and WB debt relief. The first part consisted of estimating the effect of relief on GDP growth measured by a counterfactual estimator, using a control group of similar but non-relieved countries. Then an analysis of Time Series data on the millenium development goals was made, so as to measure the effect of relief on the stated goals of the relief initiatives, again for both control and treatment groups. The paper was published at the university library but is only available to current students and alumni. I made it available [here](./files/Debt_Relief_Efficiency.pdf) though. -->
-<!-- ## Aumann and Nash -->
-<!-- High-school Thesis on Game Theory with a reformulation of the proof of the Nash Equilibrium for my [*Masterarbeit*](./files/TM_BENEDICT_Garbiel.pdf), with the substantial help of my supervisor Prof. Luc Dessauges and a lucky encounter with [Prof. Aumann](https://en.wikipedia.org/wiki/Robert_Aumann). -->
-<!-- # Programming -->
-<!-- ## Data Science Website Projects -->
-<!-- - [**citiBike**](https://gabriben.shinyapps.io/work/), a shiny website developped in collaboration with a project group that allows users to look for available citiBikes in New York in real time and to check for other real time and historical information before going for a ride.  -->
-<!-- - [**Happiness text mining**](./index2.html), my first go at text mining for an assignment at Columbia. -->
-<!-- ## EmacsforStatistics -->
-<!-- .emacs [file](https://github.com/gabriben/EmacsforStatistics) replicating some Rstudio behavior and including other features. -->
-
-
-
-
-</div>
-
-<script>
-
-// add bootstrap table styles to pandoc tables
-function bootstrapStylePandocTables() {
-  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
-}
-$(document).ready(function () {
-  bootstrapStylePandocTables();
-});
-
-
-</script>
-
-<!-- tabsets -->
-
-<script>
-$(document).ready(function () {
-  window.buildTabsets("TOC");
-});
-
-$(document).ready(function () {
-  $('.tabset-dropdown > .nav-tabs > li').click(function () {
-    $(this).parent().toggleClass('nav-tabs-open');
-  });
-});
-</script>
-
-<!-- code folding -->
-
-
-<!-- dynamically load mathjax for compatibility with self-contained -->
-<script>
-  (function () {
-    var script = document.createElement("script");
-    script.type = "text/javascript";
-    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
-    document.getElementsByTagName("head")[0].appendChild(script);
-  })();
-</script>
+<footer class="site-footer">
+  <div class="grid">
+    <p class="colophon">Gabriel Bénédict</p>
+    <ul>
+      <li><a href="mailto:gbndict@gmail.com">Email</a></li>
+      <li><a href="https://github.com/gabriben">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user=28Ouga0AAAAJ">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/gabriben/">LinkedIn</a></li>
+      <li><a href="https://letterboxd.com/gabriben/">Letterboxd</a></li>
+    </ul>
+  </div>
+</footer>
 
 </body>
 </html>

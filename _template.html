@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$if(home)$Gabriel Bénédict$else$$title$ — Gabriel Bénédict$endif$</title>
+<meta name="description" content="$if(description)$$description$$else$Gabriel Bénédict — AI research.$endif$">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="grid">
+    <a class="brand" href="index.html">Gabriel Bénédict</a>
+    <nav class="site-nav" aria-label="Links">
+      <a href="mailto:gbndict@gmail.com">Email</a>
+      <a href="https://github.com/gabriben">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=28Ouga0AAAAJ">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/gabriben/">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="grid masthead">
+$if(home)$
+  <h1 class="display statement"><span>$headline$</span></h1>
+$else$
+  <h1 class="display"><span>$title$</span></h1>
+$endif$
+</div>
+
+$body$
+</main>
+
+<footer class="site-footer">
+  <div class="grid">
+    <p class="colophon">Gabriel Bénédict</p>
+    <ul>
+      <li><a href="mailto:gbndict@gmail.com">Email</a></li>
+      <li><a href="https://github.com/gabriben">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user=28Ouga0AAAAJ">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/gabriben/">LinkedIn</a></li>
+      <li><a href="https://letterboxd.com/gabriben/">Letterboxd</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
