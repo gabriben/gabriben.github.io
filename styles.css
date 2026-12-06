@@ -372,7 +372,7 @@ main > section.intro > h2 {
 
 main > section.intro > .portrait {
   grid-column: 1 / span 3;
-  grid-row: 1;
+  grid-row: 1 / span 9; /* beside all the paragraphs, not just the first */
   align-self: start;
 }
 
@@ -607,4 +607,9 @@ figure.wide video {
   .site-footer {
     display: none;
   }
+}
+
+/* first paragraph lines up with the top of the portrait */
+main > section.intro > .portrait + p {
+  margin-top: -0.25em;
 }
